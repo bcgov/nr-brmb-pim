@@ -309,6 +309,7 @@ public class BerriesService {
 		Double totalSoldShippedYield = null;
 		Double totalSalesYield = null;
 		Double totalAbandonmentYield = null;
+		Double totalProductionAcres = null;
 
 
 		List<AnnualFieldRsrc> fields = dopYieldContract.getFields();
@@ -329,6 +330,13 @@ public class BerriesService {
 									totalSoldShippedYield = safeAdd(totalSoldShippedYield, dyfvb.getSoldShippedYield());
 									totalSalesYield = safeAdd(totalSalesYield, dyfvb.getSalesYield());
 									totalAbandonmentYield = safeAdd(totalAbandonmentYield, dyfvb.getAbandonmentYield());
+									
+									//Calculate Production Acres: 
+									//if Total Production or Total Production Override >= 0 then Production Acres = Planted Acres by Variety
+									Double currTotalVarietyProduction = notNull(dyfvb.getTotalProductionOverride(), dyfvb.getTotalProduction());
+									if(currTotalVarietyProduction != null && currTotalVarietyProduction > 0) {
+										totalProductionAcres = safeAdd(totalProductionAcres, dyfvb.getPlantedAcres());
+									}
 								}
 							}
 						}
@@ -341,7 +349,7 @@ public class BerriesService {
 		dopContractCommodityBerries.setTotalSoldShippedYield(totalSoldShippedYield);
 		dopContractCommodityBerries.setTotalSalesYield(totalSalesYield);
 		dopContractCommodityBerries.setTotalAbandonmentYield(totalAbandonmentYield);
-
+		dopContractCommodityBerries.setTotalProductionAcres(totalProductionAcres);
 
 		logger.debug(">calculateDeclaredYieldContractCommodityBerries");
 	}

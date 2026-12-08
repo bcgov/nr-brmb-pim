@@ -399,6 +399,7 @@ public class DopYieldContractRsrcFactory extends BaseResourceFactory {
 			dto.setTotalSoldShippedYield(null);
 			dto.setTotalSalesYield(null);
 			dto.setTotalAbandonmentYield(null);
+			dto.setTotalProductionAcres(null);
 
 			dopCommodities.add(dto);
 		}
@@ -527,7 +528,8 @@ public class DopYieldContractRsrcFactory extends BaseResourceFactory {
 		model.setTotalSoldShippedYield(dto.getTotalSoldShippedYield());
 		model.setTotalSalesYield(dto.getTotalSalesYield());
 		model.setTotalAbandonmentYield(dto.getTotalAbandonmentYield());
-		
+		model.setTotalProductionAcres(dto.getTotalProductionAcres());
+
 		if(claimCalculationBerriesSyncDtos != null) {
 			setClaimCalculationForBerriesCommodity(model, claimCalculationBerriesSyncDtos);
 		};
@@ -1041,6 +1043,7 @@ public class DopYieldContractRsrcFactory extends BaseResourceFactory {
 		dto.setTotalSoldShippedYield(model.getTotalSoldShippedYield());
 		dto.setTotalSalesYield(model.getTotalSalesYield());
 		dto.setTotalAbandonmentYield(model.getTotalAbandonmentYield());
+		dto.setTotalProductionAcres(model.getTotalProductionAcres());
 	}
 	
 	static void setSelfLink(String declaredYieldContractGuid, DopYieldContractRsrc resource, URI baseUri) {

@@ -414,6 +414,7 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		expectedDyccb.setTotalSoldShippedYield(null);
 		expectedDyccb.setTotalSalesYield(null);
 		expectedDyccb.setTotalAbandonmentYield(null);
+		expectedDyccb.setTotalProductionAcres(null);
 
 		
 		expectedDyc.getDopYieldContractCommodityBerriesList().add(expectedDyccb);
@@ -428,7 +429,8 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		expectedDyccb.setTotalSoldShippedYield(null);
 		expectedDyccb.setTotalSalesYield(null);
 		expectedDyccb.setTotalAbandonmentYield(null);
-		
+		expectedDyccb.setTotalProductionAcres(null);
+
 		expectedDyc.getDopYieldContractCommodityBerriesList().add(expectedDyccb);
 
 		
@@ -836,6 +838,7 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		expectedDyccb.setTotalProductionOverride(null);
 		expectedDyccb.setTotalPlantedAcres(expectedAcresContractCommodities.get(10));
 		expectedDyccb.setTotalMatureEquivalentAcres(expectedMeaContractCommodities.get(10));
+		expectedDyccb.setTotalProductionAcres(null);
 		expectedDyccb.setTotalSoldShippedYield(null);
 		expectedDyccb.setTotalSalesYield(null);
 		expectedDyccb.setTotalAbandonmentYield(null);
@@ -852,6 +855,7 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		expectedDyccb.setTotalProductionOverride(null);
 		expectedDyccb.setTotalPlantedAcres(expectedAcresContractCommodities.get(12));
 		expectedDyccb.setTotalMatureEquivalentAcres(expectedMeaContractCommodities.get(12));
+		expectedDyccb.setTotalProductionAcres(null);
 		expectedDyccb.setTotalSoldShippedYield(null);
 		expectedDyccb.setTotalSalesYield(null);
 		expectedDyccb.setTotalAbandonmentYield(null);
@@ -1364,6 +1368,7 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		Assert.assertEquals(expected.getTotalProductionOverride(), actual.getTotalProductionOverride());
 		Assert.assertEquals(expected.getTotalPlantedAcres(), actual.getTotalPlantedAcres());
 		Assert.assertEquals(expected.getTotalMatureEquivalentAcres(), actual.getTotalMatureEquivalentAcres());
+		Assert.assertEquals(expected.getTotalProductionAcres(), actual.getTotalProductionAcres());
 		Assert.assertEquals(expected.getTotalSoldShippedYield(), actual.getTotalSoldShippedYield());
 		Assert.assertEquals(expected.getTotalSalesYield(), actual.getTotalSalesYield());
 		Assert.assertEquals(expected.getTotalAbandonmentYield(), actual.getTotalAbandonmentYield());
