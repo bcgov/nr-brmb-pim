@@ -41,6 +41,7 @@ public class DopYieldContractSimpleRsrcFactory extends BaseResourceFactory {
 		model.setTotalSoldShippedYield(dto.getTotalSoldShippedYield());
 		model.setTotalSalesYield(dto.getTotalSalesYield());
 		model.setTotalAbandonmentYield(dto.getTotalAbandonmentYield());
+		model.setTotalProductionAcres(dto.getTotalProductionAcres());
 
 		return model;
 	}

@@ -24,6 +24,7 @@ public class DeclaredYieldContractCommodityBerriesDto extends BaseDto<DeclaredYi
 	private Double totalSoldShippedYield;
 	private Double totalSalesYield;
 	private Double totalAbandonmentYield;
+	private Double totalProductionAcres;
 	private String createUser;
 	private Date createDate;
 	private String updateUser;
@@ -49,6 +50,7 @@ public class DeclaredYieldContractCommodityBerriesDto extends BaseDto<DeclaredYi
 		this.totalSoldShippedYield = dto.totalSoldShippedYield;
 		this.totalSalesYield = dto.totalSalesYield;
 		this.totalAbandonmentYield = dto.totalAbandonmentYield;
+		this.totalProductionAcres = dto.totalProductionAcres;
 		this.createUser = dto.createUser;
 		this.createDate = dto.createDate;
 		this.updateUser = dto.updateUser;
@@ -84,6 +86,7 @@ public class DeclaredYieldContractCommodityBerriesDto extends BaseDto<DeclaredYi
 			result = result&&dtoUtils.equals("totalSoldShippedYield", totalSoldShippedYield, other.totalSoldShippedYield, decimalPrecision);
 			result = result&&dtoUtils.equals("totalSalesYield", totalSalesYield, other.totalSalesYield, decimalPrecision);
 			result = result&&dtoUtils.equals("totalAbandonmentYield", totalAbandonmentYield, other.totalAbandonmentYield, decimalPrecision);
+			result = result&&dtoUtils.equals("totalProductionAcres", totalProductionAcres, other.totalProductionAcres, decimalPrecision);
 		}
 		
 		return result;
@@ -177,6 +180,14 @@ public class DeclaredYieldContractCommodityBerriesDto extends BaseDto<DeclaredYi
 
 	public void setTotalAbandonmentYield(Double totalAbandonmentYield) {
 		this.totalAbandonmentYield = totalAbandonmentYield;
+	}
+
+	public Double getTotalProductionAcres() {
+		return totalProductionAcres;
+	}
+
+	public void setTotalProductionAcres(Double totalProductionAcres) {
+		this.totalProductionAcres = totalProductionAcres;
 	}
 
 	public String getCreateUser() {

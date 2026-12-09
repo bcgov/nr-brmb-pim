@@ -16,6 +16,7 @@ public class DopYieldContractCommodityBerries implements Serializable {
 	private Double totalProductionOverride;
 	private Double totalPlantedAcres;
 	private Double totalMatureEquivalentAcres;
+	private Double totalProductionAcres;
 	private Double totalSoldShippedYield;
 	private Double totalSalesYield;
 	private Double totalAbandonmentYield;
@@ -78,6 +79,14 @@ public class DopYieldContractCommodityBerries implements Serializable {
 
 	public void setTotalMatureEquivalentAcres(Double totalMatureEquivalentAcres) {
 		this.totalMatureEquivalentAcres = totalMatureEquivalentAcres;
+	}
+	
+	public Double getTotalProductionAcres() {
+		return totalProductionAcres;
+	}
+
+	public void setTotalProductionAcres(Double totalProductionAcres) {
+		this.totalProductionAcres = totalProductionAcres;
 	}
 
 	public Double getTotalSoldShippedYield() {
