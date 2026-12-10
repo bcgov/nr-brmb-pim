@@ -3,5 +3,7 @@
   "databaseChangeLog": [
 { "changeSet": {"author":"mhostettler","id":"91", "changes": [
     {"sqlFile": {"relativeToChangelogFile": "true", "path": "ddl/tables/cuws.update.declared_yield_contract_commodity_berries.sql"}},
-    {"sqlFile": {"relativeToChangelogFile": "true", "path": "ddl/audit_triggers/cuws.fn_declared_yield_contract_commodity_berries_audit.sql", "splitStatements": "false"}}
+    {"sqlFile": {"relativeToChangelogFile": "true", "path": "ddl/audit_triggers/cuws.fn_declared_yield_contract_commodity_berries_audit.sql", "splitStatements": "false"}},
+    {"sqlFile": {"relativeToChangelogFile": "true", "path": "ddl/audit_triggers/cuws.fn_declared_yield_field_commodity_berries_audit.sql", "splitStatements": "false"}},
+    {"sqlFile": {"relativeToChangelogFile": "true", "path": "ddl/audit_triggers/cuws.fn_declared_yield_field_variety_berries_audit.sql", "splitStatements": "false"}}
   ] } }]}
