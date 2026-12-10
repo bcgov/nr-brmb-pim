@@ -50,10 +50,10 @@
 				<version>1.3.0</version>
 			</dependency>
 -->
-		  <dependency>
+			<dependency>
 				<groupId>ca.bc.gov.mal.cirras.policies</groupId>
 				<artifactId>cirras-policies-api-rest-client</artifactId>
-				<version>1.14.0</version>
+				<version>1.15.0-SNAPSHOT</version>
 			</dependency>
 			
 			<dependency>
