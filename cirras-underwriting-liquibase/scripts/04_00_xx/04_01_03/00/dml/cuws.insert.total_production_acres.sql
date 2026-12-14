@@ -22,7 +22,7 @@ WITH calc_prod_acres AS (
 	   END calc_production_acres
 	FROM declared_yield_field_commodity_berries dyfcb
 	LEFT JOIN declared_yield_field_variety_berries dyfvb ON dyfcb.declared_yield_field_commodity_berries_guid = dyfvb.declared_yield_field_commodity_berries_guid
-	GROUP BY dyfcb.declared_yield_field_commodity_berries_guid
+	GROUP BY dyfcb.declared_yield_field_commodity_berries_guid, dyfcb.total_production, dyfcb.total_production_override, dyfcb.total_planted_acres
 )
 UPDATE declared_yield_field_commodity_berries t SET
 	total_production_acres = COALESCE(cpa.sum_variety_production_acres, cpa.calc_production_acres),
@@ -54,7 +54,7 @@ WITH contract_rollup AS (
 	JOIN declared_yield_contract_commodity_berries AS dyccb 
 		ON dyc.declared_yield_contract_guid = dyccb.declared_yield_contract_guid
        AND dyfcb.crop_commodity_id = dyccb.crop_commodity_id
-	GROUP BY dyccb.declared_yield_contract_commodity_berries_guid
+	GROUP BY dyccb.declared_yield_contract_commodity_berries_guid, dyccb.total_production, dyccb.total_production_override, dyccb.total_planted_acres
 )
 UPDATE declared_yield_contract_commodity_berries AS dyccb
 SET
