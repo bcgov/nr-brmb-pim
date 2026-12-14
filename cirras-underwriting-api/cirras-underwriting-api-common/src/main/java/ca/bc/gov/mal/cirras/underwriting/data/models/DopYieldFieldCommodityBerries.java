@@ -21,6 +21,7 @@ public class DopYieldFieldCommodityBerries implements Serializable {
 	private Double totalProductionOverride;
 	private Double totalPlantedAcres;
 	private Double totalMatureEquivalentAcres;
+	private Double totalProductionAcres;
 
 	private List<DopYieldFieldVarietyBerries> dopYieldFieldVarietyBerriesList = new ArrayList<DopYieldFieldVarietyBerries>();
 	
@@ -87,6 +88,14 @@ public class DopYieldFieldCommodityBerries implements Serializable {
 
 	public void setTotalMatureEquivalentAcres(Double totalMatureEquivalentAcres) {
 		this.totalMatureEquivalentAcres = totalMatureEquivalentAcres;
+	}
+	
+	public Double getTotalProductionAcres() {
+		return totalProductionAcres;
+	}
+
+	public void setTotalProductionAcres(Double totalProductionAcres) {
+		this.totalProductionAcres = totalProductionAcres;
 	}
 	
 	public List<DopYieldFieldVarietyBerries> getDopYieldFieldVarietyBerriesList() {

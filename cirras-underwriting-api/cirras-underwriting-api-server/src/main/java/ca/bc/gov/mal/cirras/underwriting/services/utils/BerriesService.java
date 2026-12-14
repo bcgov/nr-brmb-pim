@@ -309,7 +309,7 @@ public class BerriesService {
 		Double totalSoldShippedYield = null;
 		Double totalSalesYield = null;
 		Double totalAbandonmentYield = null;
-		Double totalProductionAcres = null;
+		Double commodityProductionAcres = null;
 
 
 		List<AnnualFieldRsrc> fields = dopYieldContract.getFields();
@@ -330,26 +330,35 @@ public class BerriesService {
 									totalSoldShippedYield = safeAdd(totalSoldShippedYield, dyfvb.getSoldShippedYield());
 									totalSalesYield = safeAdd(totalSalesYield, dyfvb.getSalesYield());
 									totalAbandonmentYield = safeAdd(totalAbandonmentYield, dyfvb.getAbandonmentYield());
-									
-									//Calculate Production Acres: 
-									//if Total Production or Total Production Override >= 0 then Production Acres = Planted Acres by Variety
-									Double currTotalVarietyProduction = notNull(dyfvb.getTotalProductionOverride(), dyfvb.getTotalProduction());
-									if(currTotalVarietyProduction != null && currTotalVarietyProduction > 0) {
-										totalProductionAcres = safeAdd(totalProductionAcres, dyfvb.getPlantedAcres());
-									}
 								}
 							}
+							
+							//Sum Production Acres from field commodity level: 
+							commodityProductionAcres = safeAdd(commodityProductionAcres, dyfcb.getTotalProductionAcres());
 						}
 					}
 				}
 			}
 		}
+		
+		//Select correct value for contract commodity level production acres
+		//If there are production acres at field commodity level (commodityProductionAcres) set that value
+		//Otherwise, if: Contract - Commodity Production Override >= 0, set contract commodity level Planted Acres
+		//Otherwise: null
+		Double contractCommodityProductionAcres = null;
+		Double totalContractCommodityProduction = notNull(dopContractCommodityBerries.getTotalProductionOverride(), totalProduction);
+		if(commodityProductionAcres != null && commodityProductionAcres >= 0) {
+			contractCommodityProductionAcres = commodityProductionAcres;
+		} else if(totalContractCommodityProduction != null && totalContractCommodityProduction >= 0) {
+			contractCommodityProductionAcres = dopContractCommodityBerries.getTotalPlantedAcres();
+		}									
+
 
 		dopContractCommodityBerries.setTotalProduction(totalProduction);
 		dopContractCommodityBerries.setTotalSoldShippedYield(totalSoldShippedYield);
 		dopContractCommodityBerries.setTotalSalesYield(totalSalesYield);
 		dopContractCommodityBerries.setTotalAbandonmentYield(totalAbandonmentYield);
-		dopContractCommodityBerries.setTotalProductionAcres(totalProductionAcres);
+		dopContractCommodityBerries.setTotalProductionAcres(contractCommodityProductionAcres);
 
 		logger.debug(">calculateDeclaredYieldContractCommodityBerries");
 	}
@@ -413,16 +422,34 @@ public class BerriesService {
 		logger.debug("<calculateDeclaredYieldFieldCommodityBerries");
 
 		Double totalProduction = null;
+		Double varietyProductionAcres = null;
+
 		List<DopYieldFieldVarietyBerries> dyfvbList = dopYieldFieldCommodityBerries.getDopYieldFieldVarietyBerriesList();
 		if (dyfvbList != null && !dyfvbList.isEmpty()) {
 			for (DopYieldFieldVarietyBerries dyfvb : dyfvbList) {
 				Double currTotalProduction = notNull(dyfvb.getTotalProductionOverride(), dyfvb.getTotalProduction());
 				totalProduction = safeAdd(totalProduction, currTotalProduction);
+				
+				//Sum Production Acres from field variety level: 
+				varietyProductionAcres = safeAdd(varietyProductionAcres, dyfvb.getTotalProductionAcres());
 			}
 		}
 		
+		//Select correct value for field commodity level production acres
+		//If there are production acres at field variety level (varietyProductionAcres) set that value
+		//Otherwise, if: Field - Commodity Production Override >= 0, set field commodity level Planted Acres
+		//Otherwise: null
+		Double commodityProductionAcres = null;
+		Double totalCommodityProduction = notNull(dopYieldFieldCommodityBerries.getTotalProductionOverride(), totalProduction);
+		if(varietyProductionAcres != null && varietyProductionAcres >= 0) {
+			commodityProductionAcres = varietyProductionAcres;
+		} else if(totalCommodityProduction != null && totalCommodityProduction >= 0) {
+			commodityProductionAcres = dopYieldFieldCommodityBerries.getTotalPlantedAcres();
+		}
+
 		dopYieldFieldCommodityBerries.setTotalProduction(totalProduction);
-		
+		dopYieldFieldCommodityBerries.setTotalProductionAcres(commodityProductionAcres);
+
 		logger.debug(">calculateDeclaredYieldFieldCommodityBerries");
 	}
 	
@@ -489,6 +516,15 @@ public class BerriesService {
 		totalProduction = safeAdd(totalProduction, dopYieldFieldVarietyBerries.getSoldShippedYield());
 		
 		dopYieldFieldVarietyBerries.setTotalProduction(totalProduction);
+		
+		//Calculate Production Acres: 
+		//if Total Production or Total Production Override >= 0 then Production Acres = Planted Acres by Variety
+		Double totalVarietyProduction = notNull(dopYieldFieldVarietyBerries.getTotalProductionOverride(), totalProduction);
+		if(totalVarietyProduction != null && totalVarietyProduction >= 0) {
+			dopYieldFieldVarietyBerries.setTotalProductionAcres(dopYieldFieldVarietyBerries.getPlantedAcres());
+		} else {
+			dopYieldFieldVarietyBerries.setTotalProductionAcres(null);
+		}
 		
 		logger.debug(">calculateDeclaredYieldFieldVarietyBerries");
 	}	
