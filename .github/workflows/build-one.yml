@@ -46,6 +46,9 @@ jobs:
   build-underwriting-ui:
     uses: ./.github/workflows/build-ui-angular.yml
     if: ${{ inputs.COMPONENT == 'cirras-underwriting-ui' }}
+    permissions:
+      contents: read
+      packages: write
     secrets: inherit
     with:
       ENVIRONMENT: DEV
