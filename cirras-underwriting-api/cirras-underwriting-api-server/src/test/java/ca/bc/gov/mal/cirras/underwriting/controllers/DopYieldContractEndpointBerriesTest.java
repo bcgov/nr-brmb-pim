@@ -414,7 +414,7 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		expectedDyccb.setTotalSoldShippedYield(null);
 		expectedDyccb.setTotalSalesYield(null);
 		expectedDyccb.setTotalAbandonmentYield(null);
-		expectedDyccb.setTotalProductionAcres(null);
+		//expectedDyccb.setTotalProductionAcres(null);
 
 		
 		expectedDyc.getDopYieldContractCommodityBerriesList().add(expectedDyccb);
@@ -429,7 +429,7 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		expectedDyccb.setTotalSoldShippedYield(null);
 		expectedDyccb.setTotalSalesYield(null);
 		expectedDyccb.setTotalAbandonmentYield(null);
-		expectedDyccb.setTotalProductionAcres(null);
+		//expectedDyccb.setTotalProductionAcres(null);
 
 		expectedDyc.getDopYieldContractCommodityBerriesList().add(expectedDyccb);
 
@@ -838,7 +838,7 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		expectedDyccb.setTotalProductionOverride(null);
 		expectedDyccb.setTotalPlantedAcres(expectedAcresContractCommodities.get(10));
 		expectedDyccb.setTotalMatureEquivalentAcres(expectedMeaContractCommodities.get(10));
-		expectedDyccb.setTotalProductionAcres(null);
+		//expectedDyccb.setTotalProductionAcres(null);
 		expectedDyccb.setTotalSoldShippedYield(null);
 		expectedDyccb.setTotalSalesYield(null);
 		expectedDyccb.setTotalAbandonmentYield(null);
@@ -855,7 +855,7 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		expectedDyccb.setTotalProductionOverride(null);
 		expectedDyccb.setTotalPlantedAcres(expectedAcresContractCommodities.get(12));
 		expectedDyccb.setTotalMatureEquivalentAcres(expectedMeaContractCommodities.get(12));
-		expectedDyccb.setTotalProductionAcres(null);
+		//expectedDyccb.setTotalProductionAcres(null);
 		expectedDyccb.setTotalSoldShippedYield(null);
 		expectedDyccb.setTotalSalesYield(null);
 		expectedDyccb.setTotalAbandonmentYield(null);
@@ -922,9 +922,10 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		expectedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).setTotalProduction(11.55 + 22.66 + 33.77);  // Calculated
 		expectedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).setTotalProductionOverride(55.99);
 		
+		//Production Acres calculations are tested in DeclaredYieldBerriesProductionAcresTest
 		//Set total production acres for varieties with total production (or override) > 0
-		Double blueberriesTotalProductionAcres = newDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).getPlantedAcres();
-		expectedDyc.getDopYieldContractCommodityBerriesList().get(0).setTotalProductionAcres(blueberriesTotalProductionAcres);
+		//Double blueberriesTotalProductionAcres = newDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).getPlantedAcres();
+		//expectedDyc.getDopYieldContractCommodityBerriesList().get(0).setTotalProductionAcres(blueberriesTotalProductionAcres);
 
 		// RASPBERRY - MALAHAT
 		newDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(0).setAbandonmentYield(null);
@@ -950,9 +951,10 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		expectedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(1).setTotalProduction(66.00 + 77.11 + 88.22);  // Calculated
 		expectedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(1).setTotalProductionOverride(00.44);
 		
+		//Production Acres calculations are tested in DeclaredYieldBerriesProductionAcresTest
 		//Set total production acres for varieties with total production (or override) > 0
-		Double raspberriesTotalProductionAcres = newDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(1).getPlantedAcres();
-		expectedDyc.getDopYieldContractCommodityBerriesList().get(1).setTotalProductionAcres(raspberriesTotalProductionAcres);
+		//Double raspberriesTotalProductionAcres = newDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(1).getPlantedAcres();
+		//expectedDyc.getDopYieldContractCommodityBerriesList().get(1).setTotalProductionAcres(raspberriesTotalProductionAcres);
 		
 		// Field 2
 		// Dop Yield Field Commodity Berries
@@ -962,7 +964,6 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		// Dop Yield Field Variety Berries
 		// BLUEBERRY - BLUEJAY
 		expectedDyc.getFields().get(1).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).setTotalProduction(null);  // Calculated
-
 		DopYieldContractRsrc fetchedDyc = service.createDopYieldContract(topLevelEndpoints, newDyc);
 		checkDopYieldContract(expectedDyc, fetchedDyc);
 		
@@ -979,7 +980,6 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		// Dop Yield Contract Commodity Berries
 		// BLUEBERRY
 		fetchedDyc.getDopYieldContractCommodityBerriesList().get(0).setTotalProductionOverride(null);
-		
 		expectedDyc.getDopYieldContractCommodityBerriesList().get(0).setTotalProduction(88.22);  // Calculated
 		expectedDyc.getDopYieldContractCommodityBerriesList().get(0).setTotalProductionOverride(null);
 		expectedDyc.getDopYieldContractCommodityBerriesList().get(0).setTotalSoldShippedYield(null);
@@ -1017,9 +1017,10 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		fetchedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).setSoldShippedYield(null);
 		fetchedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).setTotalProductionOverride(null);
 
+		//Production Acres calculations are tested in DeclaredYieldBerriesProductionAcresTest
 		//Set total production acres for varieties with total production (or override) > 0
 		//No blueberry acres expected
-		expectedDyc.getDopYieldContractCommodityBerriesList().get(0).setTotalProductionAcres(null);
+		//expectedDyc.getDopYieldContractCommodityBerriesList().get(0).setTotalProductionAcres(null);
 
 		expectedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).setAbandonmentYield(null);
 		expectedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).setSalesYield(null);
@@ -1039,9 +1040,10 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		expectedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(1).setTotalProduction(00.66 + 11.77 + 22.88);  // Calculated
 		expectedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(1).setTotalProductionOverride(44.00);
 
+		//Production Acres calculations are tested in DeclaredYieldBerriesProductionAcresTest
 		//Set total production acres for varieties with total production (or override) > 0
-		raspberriesTotalProductionAcres = fetchedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(1).getPlantedAcres();
-		expectedDyc.getDopYieldContractCommodityBerriesList().get(1).setTotalProductionAcres(raspberriesTotalProductionAcres);
+		//raspberriesTotalProductionAcres = fetchedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(1).getPlantedAcres();
+		//expectedDyc.getDopYieldContractCommodityBerriesList().get(1).setTotalProductionAcres(raspberriesTotalProductionAcres);
 		
 		//UPDATE		
 		DopYieldContractRsrc updatedDyc = service.updateDopYieldContract(fetchedDyc);
@@ -1095,8 +1097,9 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		expectedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).setTotalProduction(67.98);  // Calculated: 11.55 + 22.66 + 33.77
 		expectedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).setTotalProductionOverride(null);
 
+		//Production Acres calculations are tested in DeclaredYieldBerriesProductionAcresTest
 		//Set total production acres for varieties with total production (or override) > 0
-		blueberriesTotalProductionAcres = updatedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).getPlantedAcres();
+		//blueberriesTotalProductionAcres = updatedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).getPlantedAcres();
 		
 		// RASPBERRY - MALAHAT
 		updatedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(0).setAbandonmentYield(null);
@@ -1110,8 +1113,9 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		expectedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(0).setTotalProduction(null);  // Calculated
 		expectedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(0).setTotalProductionOverride(97.53);
 
+		//Production Acres calculations are tested in DeclaredYieldBerriesProductionAcresTest
 		//Set total production acres for varieties with total production (or override) > 0
-		raspberriesTotalProductionAcres = updatedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(0).getPlantedAcres();
+		//raspberriesTotalProductionAcres = updatedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(0).getPlantedAcres();
 
 		// RASPBERRY - MEEKER
 		updatedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(1).setAbandonmentYield(00.66);
@@ -1125,8 +1129,9 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		expectedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(1).setTotalProduction(35.31);  // Calculated: 00.66 + 11.77 + 22.88
 		expectedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(1).setTotalProductionOverride(null);
 
+		//Production Acres calculations are tested in DeclaredYieldBerriesProductionAcresTest
 		//Set total production acres for varieties with total production (or override) > 0
-		raspberriesTotalProductionAcres = raspberriesTotalProductionAcres + updatedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(1).getPlantedAcres();
+		//raspberriesTotalProductionAcres = raspberriesTotalProductionAcres + updatedDyc.getFields().get(0).getDopYieldFieldCommodityBerriesList().get(1).getDopYieldFieldVarietyBerriesList().get(1).getPlantedAcres();
 		
 		// Field 2
 		// Dop Yield Field Commodity Berries
@@ -1149,11 +1154,11 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		expectedDyc.getFields().get(1).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).setTotalProduction(10.0 + 20.0 + 30.0);  // Calculated
 		expectedDyc.getFields().get(1).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).setTotalProductionOverride(null);
 
-		blueberriesTotalProductionAcres = blueberriesTotalProductionAcres + updatedDyc.getFields().get(1).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).getPlantedAcres();
-
+		//Production Acres calculations are tested in DeclaredYieldBerriesProductionAcresTest
+		//blueberriesTotalProductionAcres = blueberriesTotalProductionAcres + updatedDyc.getFields().get(1).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).getPlantedAcres();
 		//Set total production acres for varieties with total production (or override) > 0
-		expectedDyc.getDopYieldContractCommodityBerriesList().get(0).setTotalProductionAcres(blueberriesTotalProductionAcres);
-		expectedDyc.getDopYieldContractCommodityBerriesList().get(1).setTotalProductionAcres(raspberriesTotalProductionAcres);
+		//expectedDyc.getDopYieldContractCommodityBerriesList().get(0).setTotalProductionAcres(blueberriesTotalProductionAcres);
+		//expectedDyc.getDopYieldContractCommodityBerriesList().get(1).setTotalProductionAcres(raspberriesTotalProductionAcres);
 
 
 		updatedDyc = service.updateDopYieldContract(updatedDyc);
@@ -1253,9 +1258,10 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		expectedDyc.getFields().get(1).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).setTotalProduction(null);  // Calculated
 		expectedDyc.getFields().get(1).getDopYieldFieldCommodityBerriesList().get(0).getDopYieldFieldVarietyBerriesList().get(0).setTotalProductionOverride(null);
 		
+		//Production Acres calculations are tested in DeclaredYieldBerriesProductionAcresTest
 		//Set total production acres for varieties with total production (or override) > 0
-		expectedDyc.getDopYieldContractCommodityBerriesList().get(0).setTotalProductionAcres(null);
-		expectedDyc.getDopYieldContractCommodityBerriesList().get(1).setTotalProductionAcres(null);
+		//expectedDyc.getDopYieldContractCommodityBerriesList().get(0).setTotalProductionAcres(null);
+		//expectedDyc.getDopYieldContractCommodityBerriesList().get(1).setTotalProductionAcres(null);
 		
 		updatedDyc = service.updateDopYieldContract(updatedDyc);
 		checkDopYieldContract(expectedDyc, updatedDyc);
@@ -1403,7 +1409,8 @@ public class DopYieldContractEndpointBerriesTest extends EndpointsTest {
 		Assert.assertEquals(expected.getTotalProductionOverride(), actual.getTotalProductionOverride());
 		Assert.assertEquals(expected.getTotalPlantedAcres(), actual.getTotalPlantedAcres());
 		Assert.assertEquals(expected.getTotalMatureEquivalentAcres(), actual.getTotalMatureEquivalentAcres());
-		Assert.assertEquals(expected.getTotalProductionAcres(), actual.getTotalProductionAcres());
+		//Production Acres calculations are tested in DeclaredYieldBerriesProductionAcresTest
+		//Assert.assertEquals(expected.getTotalProductionAcres(), actual.getTotalProductionAcres());
 		Assert.assertEquals(expected.getTotalSoldShippedYield(), actual.getTotalSoldShippedYield());
 		Assert.assertEquals(expected.getTotalSalesYield(), actual.getTotalSalesYield());
 		Assert.assertEquals(expected.getTotalAbandonmentYield(), actual.getTotalAbandonmentYield());
