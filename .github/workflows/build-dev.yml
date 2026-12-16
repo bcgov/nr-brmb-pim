@@ -13,6 +13,9 @@ jobs:
   
 
   build-underwriting-api:
+    permissions:
+      contents: read
+      packages: write
     uses: ./.github/workflows/build-package.yml
     secrets: inherit
     with:
@@ -33,6 +36,9 @@ jobs:
       NPM_ARTIFACT_PATH: \@cirras/cirras-underwriting-api/-/@cirras
 
   build-underwriting-war:
+    permissions:
+      contents: read
+      packages: write    
     uses: ./.github/workflows/build-package.yml
     secrets: inherit
     needs: build-and-upload-npm-modules

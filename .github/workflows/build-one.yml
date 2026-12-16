@@ -22,6 +22,9 @@ jobs:
   build-underwriting-api: 
     uses: ./.github/workflows/build-package.yml
     if: ${{ inputs.COMPONENT == 'cirras-underwriting-api' }}
+    permissions:
+      contents: read
+      packages: write
     secrets: inherit
     with:
       ENVIRONMENT: DEV
@@ -43,6 +46,9 @@ jobs:
   build-underwriting-war:
     uses: ./.github/workflows/build-package.yml
     if: ${{ inputs.COMPONENT == 'cirras-underwriting-war' }}
+    permissions:
+      contents: read
+      packages: write
     secrets: inherit
     with:
       ENVIRONMENT: DEV
