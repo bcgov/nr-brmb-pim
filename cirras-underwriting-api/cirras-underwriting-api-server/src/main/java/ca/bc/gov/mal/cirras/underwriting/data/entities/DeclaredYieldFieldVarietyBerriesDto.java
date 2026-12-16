@@ -20,6 +20,7 @@ public class DeclaredYieldFieldVarietyBerriesDto extends BaseDto<DeclaredYieldFi
 	private Integer cropVarietyId;
 	private Double plantedAcres;
 	private Double matureEquivalentAcres;
+	private Double totalProductionAcres;
 	private Double soldShippedYield;
 	private Double salesYield;
 	private Double abandonmentYield;
@@ -44,6 +45,7 @@ public class DeclaredYieldFieldVarietyBerriesDto extends BaseDto<DeclaredYieldFi
 		this.cropVarietyId = dto.cropVarietyId;
 		this.plantedAcres = dto.plantedAcres;
 		this.matureEquivalentAcres = dto.matureEquivalentAcres;
+		this.totalProductionAcres = dto.totalProductionAcres;
 		this.soldShippedYield = dto.soldShippedYield;
 		this.salesYield = dto.salesYield;
 		this.abandonmentYield = dto.abandonmentYield;
@@ -78,6 +80,7 @@ public class DeclaredYieldFieldVarietyBerriesDto extends BaseDto<DeclaredYieldFi
 			result = result&&dtoUtils.equals("cropVarietyId", cropVarietyId, other.cropVarietyId);
 			result = result&&dtoUtils.equals("plantedAcres", plantedAcres, other.plantedAcres, decimalPrecision);
 			result = result&&dtoUtils.equals("matureEquivalentAcres", matureEquivalentAcres, other.matureEquivalentAcres, decimalPrecision);
+			result = result&&dtoUtils.equals("totalProductionAcres", totalProductionAcres, other.totalProductionAcres, decimalPrecision);
 			result = result&&dtoUtils.equals("soldShippedYield", soldShippedYield, other.soldShippedYield, decimalPrecision);
 			result = result&&dtoUtils.equals("salesYield", salesYield, other.salesYield, decimalPrecision);
 			result = result&&dtoUtils.equals("abandonmentYield", abandonmentYield, other.abandonmentYield, decimalPrecision);
@@ -137,6 +140,14 @@ public class DeclaredYieldFieldVarietyBerriesDto extends BaseDto<DeclaredYieldFi
 	public void setMatureEquivalentAcres(Double matureEquivalentAcres) {
 		this.matureEquivalentAcres = matureEquivalentAcres;
 	}
+	
+	public Double getTotalProductionAcres() {
+		return totalProductionAcres;
+	}
+
+	public void setTotalProductionAcres(Double totalProductionAcres) {
+		this.totalProductionAcres = totalProductionAcres;
+	}	
 	
 	public Double getSoldShippedYield() {
 		return soldShippedYield;

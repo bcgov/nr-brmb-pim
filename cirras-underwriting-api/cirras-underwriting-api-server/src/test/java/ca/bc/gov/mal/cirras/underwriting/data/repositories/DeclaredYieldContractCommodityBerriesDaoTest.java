@@ -92,6 +92,8 @@ public class DeclaredYieldContractCommodityBerriesDaoTest {
 		newDto.setTotalSoldShippedYield(40.5);
 		newDto.setTotalSalesYield(50.0);
 		newDto.setTotalAbandonmentYield(60.0);
+		newDto.setTotalProductionAcres(50.0);
+
 
 		dao.insert(newDto, userId);
 		Assert.assertNotNull(newDto.getDeclaredYieldContractCommodityBerriesGuid());
@@ -116,6 +118,7 @@ public class DeclaredYieldContractCommodityBerriesDaoTest {
 		Assert.assertEquals("TotalSoldShippedYield", newDto.getTotalSoldShippedYield(), fetchedDto.getTotalSoldShippedYield());
 		Assert.assertEquals("TotalSalesYield", newDto.getTotalSalesYield(), fetchedDto.getTotalSalesYield());
 		Assert.assertEquals("TotalAbandonmentYield", newDto.getTotalAbandonmentYield(), fetchedDto.getTotalAbandonmentYield());
+		Assert.assertEquals("TotalProductionAcres", newDto.getTotalProductionAcres(), fetchedDto.getTotalProductionAcres());
 		Assert.assertEquals("ContractId", contractId, fetchedDto.getContractId());
 		Assert.assertEquals("CropYear", cropYear, fetchedDto.getCropYear());
 		
@@ -127,6 +130,8 @@ public class DeclaredYieldContractCommodityBerriesDaoTest {
 		fetchedDto.setTotalSoldShippedYield(41.5);
 		fetchedDto.setTotalSalesYield(51.0);
 		fetchedDto.setTotalAbandonmentYield(61.0);
+		fetchedDto.setTotalProductionAcres(51.0);
+
 		
 		dao.update(fetchedDto, userId);
 
@@ -140,6 +145,7 @@ public class DeclaredYieldContractCommodityBerriesDaoTest {
 		Assert.assertEquals("TotalSoldShippedYield", fetchedDto.getTotalSoldShippedYield(), updatedDto.getTotalSoldShippedYield());
 		Assert.assertEquals("TotalSalesYield", fetchedDto.getTotalSalesYield(), updatedDto.getTotalSalesYield());
 		Assert.assertEquals("TotalAbandonmentYield", fetchedDto.getTotalAbandonmentYield(), updatedDto.getTotalAbandonmentYield());
+		Assert.assertEquals("TotalProductionAcres", fetchedDto.getTotalProductionAcres(), updatedDto.getTotalProductionAcres());
 		Assert.assertEquals("ContractId", contractId, updatedDto.getContractId());
 		Assert.assertEquals("CropYear", cropYear, updatedDto.getCropYear());
 
@@ -156,6 +162,7 @@ public class DeclaredYieldContractCommodityBerriesDaoTest {
 		newDto2.setTotalSoldShippedYield(null);
 		newDto2.setTotalSalesYield(null);
 		newDto2.setTotalAbandonmentYield(null);
+		newDto2.setTotalProductionAcres(null);
 
 
 		dao.insert(newDto2, userId);
