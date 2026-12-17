@@ -210,6 +210,7 @@ export interface DopYieldContractCommodityBerries {
     totalProductionOverride?: number;
     totalPlantedAcres?: number;
     totalMatureEquivalentAcres?: number;
+    totalProductionAcres?: number;
     totalSoldShippedYield?: number;
     totalSalesYield?: number;
     totalAbandonmentYield?: number;
