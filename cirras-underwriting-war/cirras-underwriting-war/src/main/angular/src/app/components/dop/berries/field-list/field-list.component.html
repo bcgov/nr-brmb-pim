@@ -66,6 +66,18 @@
             <div class="dop-berries-commodity-total inventory-border"  style="width: 60px;"></div>
         </div>
 
+        <!-- Production Acres -->
+        <div class="plcy-inv-field-box" [ngStyle]="setFieldHeaderStyle()">
+            <div class="dop-berries-production-acres border-left inventory-border" style="padding-right: 4px; justify-content: end; width: 615px;">
+                Production Acres:
+            </div>
+            <div class="dop-berries-production-acres inventory-cell inventory-border" matTooltip="Total Commodity Production Acres" style="width: 100px;">
+                {{ contractCommodityTotals?.totalProductionAcres | number:'1.0-1' }}
+            </div>
+            <div *ngIf="!isStrawberry()" class="dop-berries-production-acres inventory-border" style="width: 100px;"></div>
+            <div class="dop-berries-production-acres inventory-border" style="width: 980px;"></div>
+        </div>
+
         <!-- Claim Calculation Yield -->
         <div *ngIf="contractCommodityTotals && contractCommodityTotals.totalYieldForCalculation" class="plcy-inv-field-box" [ngStyle]="setFieldHeaderStyle()">
             <div class="dop-berries-claim-yield border-left inventory-border" style="width: 715px;"></div>

@@ -163,6 +163,7 @@ public class DeclaredYieldFieldVarietyBerriesDaoTest {
 		newDto.setDeclaredYieldFieldCommodityBerriesGuid(declaredYieldFieldCommodityBerriesGuid);
 		newDto.setPlantedAcres(33.44);
 		newDto.setMatureEquivalentAcres(25.5);
+		newDto.setTotalProductionAcres(30.1);
 		newDto.setSalesYield(55.66);
 		newDto.setSoldShippedYield(77.88);
 		newDto.setTotalProduction(99.00);
@@ -186,6 +187,7 @@ public class DeclaredYieldFieldVarietyBerriesDaoTest {
 		Assert.assertEquals("DeclaredYieldFieldCommodityBerriesGuid", newDto.getDeclaredYieldFieldCommodityBerriesGuid(), fetchedDto.getDeclaredYieldFieldCommodityBerriesGuid());
 		Assert.assertEquals("PlantedAcres", newDto.getPlantedAcres(), fetchedDto.getPlantedAcres());
 		Assert.assertEquals("MatureEquivalentAcres", newDto.getMatureEquivalentAcres(), fetchedDto.getMatureEquivalentAcres());
+		Assert.assertEquals("TotalProductionAcres", newDto.getTotalProductionAcres(), fetchedDto.getTotalProductionAcres());
 		Assert.assertEquals("SalesYield", newDto.getSalesYield(), fetchedDto.getSalesYield());
 		Assert.assertEquals("SoldShippedYield", newDto.getSoldShippedYield(), fetchedDto.getSoldShippedYield());
 		Assert.assertEquals("TotalProduction", newDto.getTotalProduction(), fetchedDto.getTotalProduction());
@@ -202,6 +204,7 @@ public class DeclaredYieldFieldVarietyBerriesDaoTest {
 		Assert.assertEquals("DeclaredYieldFieldCommodityBerriesGuid", newDto.getDeclaredYieldFieldCommodityBerriesGuid(), fetchedDto.getDeclaredYieldFieldCommodityBerriesGuid());
 		Assert.assertEquals("PlantedAcres", newDto.getPlantedAcres(), fetchedDto.getPlantedAcres());
 		Assert.assertEquals("MatureEquivalentAcres", newDto.getMatureEquivalentAcres(), fetchedDto.getMatureEquivalentAcres());
+		Assert.assertEquals("TotalProductionAcres", newDto.getTotalProductionAcres(), fetchedDto.getTotalProductionAcres());
 		Assert.assertEquals("SalesYield", newDto.getSalesYield(), fetchedDto.getSalesYield());
 		Assert.assertEquals("SoldShippedYield", newDto.getSoldShippedYield(), fetchedDto.getSoldShippedYield());
 		Assert.assertEquals("TotalProduction", newDto.getTotalProduction(), fetchedDto.getTotalProduction());
@@ -211,6 +214,7 @@ public class DeclaredYieldFieldVarietyBerriesDaoTest {
 		fetchedDto.setAbandonmentYield(22.11);
 		fetchedDto.setPlantedAcres(44.33);
 		fetchedDto.setMatureEquivalentAcres(30.5);
+		fetchedDto.setTotalProductionAcres(30.2);
 		fetchedDto.setSalesYield(66.55);
 		fetchedDto.setSoldShippedYield(88.77);
 		fetchedDto.setTotalProduction(00.99);
@@ -229,6 +233,7 @@ public class DeclaredYieldFieldVarietyBerriesDaoTest {
 		Assert.assertEquals("DeclaredYieldFieldCommodityBerriesGuid", fetchedDto.getDeclaredYieldFieldCommodityBerriesGuid(), updatedDto.getDeclaredYieldFieldCommodityBerriesGuid());
 		Assert.assertEquals("PlantedAcres", fetchedDto.getPlantedAcres(), updatedDto.getPlantedAcres());
 		Assert.assertEquals("MatureEquivalentAcres", fetchedDto.getMatureEquivalentAcres(), updatedDto.getMatureEquivalentAcres());
+		Assert.assertEquals("TotalProductionAcres", fetchedDto.getTotalProductionAcres(), updatedDto.getTotalProductionAcres());
 		Assert.assertEquals("SalesYield", fetchedDto.getSalesYield(), updatedDto.getSalesYield());
 		Assert.assertEquals("SoldShippedYield", fetchedDto.getSoldShippedYield(), updatedDto.getSoldShippedYield());
 		Assert.assertEquals("TotalProduction", fetchedDto.getTotalProduction(), updatedDto.getTotalProduction());
@@ -254,6 +259,7 @@ public class DeclaredYieldFieldVarietyBerriesDaoTest {
 		newDto2.setDeclaredYieldFieldCommodityBerriesGuid(declaredYieldFieldCommodityBerriesGuid);
 		newDto2.setPlantedAcres(33.44);
 		newDto2.setMatureEquivalentAcres(25.5);
+		newDto2.setTotalProductionAcres(30.3);
 		newDto2.setSalesYield(55.66);
 		newDto2.setSoldShippedYield(77.88);
 		newDto2.setTotalProduction(99.00);
@@ -303,6 +309,7 @@ public class DeclaredYieldFieldVarietyBerriesDaoTest {
 		newDto.setDeclaredYieldFieldCommodityBerriesGuid(declaredYieldFieldCommodityBerriesGuid);
 		newDto.setPlantedAcres(33.44);
 		newDto.setMatureEquivalentAcres(25.5);
+		newDto.setTotalProductionAcres(30.1);
 		newDto.setSalesYield(55.66);
 		newDto.setSoldShippedYield(77.88);
 		newDto.setTotalProduction(99.00);
@@ -319,6 +326,7 @@ public class DeclaredYieldFieldVarietyBerriesDaoTest {
 		newDto.setDeclaredYieldFieldCommodityBerriesGuid(declaredYieldFieldCommodityBerriesGuid);
 		newDto.setPlantedAcres(33.44);
 		newDto.setMatureEquivalentAcres(20.5);
+		newDto.setTotalProductionAcres(30.2);
 		newDto.setSalesYield(55.66);
 		newDto.setSoldShippedYield(77.88);
 		newDto.setTotalProduction(99.00);
@@ -373,6 +381,7 @@ public class DeclaredYieldFieldVarietyBerriesDaoTest {
 		newDto.setDeclaredYieldFieldCommodityBerriesGuid(declaredYieldFieldCommodityBerriesGuid1);
 		newDto.setPlantedAcres(33.44);
 		newDto.setMatureEquivalentAcres(25.5);
+		newDto.setTotalProductionAcres(30.1);
 		newDto.setSalesYield(55.66);
 		newDto.setSoldShippedYield(77.88);
 		newDto.setTotalProduction(99.00);
@@ -391,6 +400,7 @@ public class DeclaredYieldFieldVarietyBerriesDaoTest {
 		newDto.setDeclaredYieldFieldCommodityBerriesGuid(declaredYieldFieldCommodityBerriesGuid2);
 		newDto.setPlantedAcres(33.44);
 		newDto.setMatureEquivalentAcres(20.5);
+		newDto.setTotalProductionAcres(30.2);
 		newDto.setSalesYield(55.66);
 		newDto.setSoldShippedYield(77.88);
 		newDto.setTotalProduction(99.00);
@@ -526,6 +536,7 @@ public class DeclaredYieldFieldVarietyBerriesDaoTest {
 		newDto.setTotalProductionOverride(null);
 		newDto.setTotalPlantedAcres(0.0);
 		newDto.setTotalMatureEquivalentAcres(0.0);
+		newDto.setTotalProductionAcres(null);
 
 
 		//INSERT

@@ -14,6 +14,19 @@
     background: #ECF0FE;
 }
 
+.dop-berries-production-acres {
+    background: #E6F4EA;
+}
+
+// Commodity Totals and Production Acres rows share the same height.
+// The Totals row holds an input and an edit icon; the Production Acres row holds text only.
+.dop-berries-commodity-total,
+.dop-berries-production-acres,
+.dop-berries-claim-yield {
+    min-height: 30px;
+    box-sizing: border-box;
+}
+
 .dop-berries-claim-yield {
     background: #F6CDDB;
 }
