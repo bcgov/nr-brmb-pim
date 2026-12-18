@@ -41,16 +41,16 @@
                 
             </div>
             <div class="dop-berries-commodity-total inventory-cell inventory-border" matTooltip="Total Commodity Sold/Shipped Yield" style="width:100px">
-                {{ (contractCommodityTotals && contractCommodityTotals.totalSoldShippedYield ? contractCommodityTotals.totalSoldShippedYield : "") | number:'1.0-3' }}
+                {{ contractCommodityTotals?.totalSoldShippedYield | number:'1.0-3' }}
             </div>
             <div class="dop-berries-commodity-total inventory-cell inventory-border" matTooltip="Total Commodity Sales Yield" style="width:100px">
-                {{ (contractCommodityTotals && contractCommodityTotals.totalSalesYield ? contractCommodityTotals.totalSalesYield : "") | number:'1.0-3' }}
+                {{ contractCommodityTotals?.totalSalesYield | number:'1.0-3' }}
             </div>
             <div class="dop-berries-commodity-total inventory-cell inventory-border" matTooltip="Total Commodity Abandonment Yield" style="width:100px">
-                {{ (contractCommodityTotals && contractCommodityTotals.totalAbandonmentYield ? contractCommodityTotals.totalAbandonmentYield : "") | number:'1.0-3' }}
+                {{ contractCommodityTotals?.totalAbandonmentYield | number:'1.0-3' }}
             </div>
             <div class="dop-berries-commodity-total inventory-border inventory-cell" matTooltip="Total Commodity Production" style="width: 100px;">
-                {{ (contractCommodityTotals && contractCommodityTotals.totalProduction ? contractCommodityTotals.totalProduction : "") | number:'1.0-3' }}
+                {{ contractCommodityTotals?.totalProduction | number:'1.0-3' }}
             </div> 
             <div class="inventory-fill number dop-berries-commodity-total inventory-border" style="width: 100px;">
                 <mat-form-field appearance="fill" style="width: 100px;">
