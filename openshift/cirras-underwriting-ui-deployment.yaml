@@ -109,21 +109,11 @@ spec:
                 configMapKeyRef:
                   name: cirras-underwriting-ui-config-#{ENV}#
                   key: WEBADE_OAUTH2_SITEMINDER_URL
-            - name: WEBADE_GET_TOKEN_URL
-              valueFrom:
-                configMapKeyRef:
-                  name: cirras-underwriting-ui-config-#{ENV}#
-                  key: WEBADE_GET_TOKEN_URL
             - name: WEBADE_OAUTH2_SCOPES
               valueFrom:
                 configMapKeyRef:
                   name: cirras-underwriting-ui-config-#{ENV}#
                   key: WEBADE_OAUTH2_SCOPES
-            - name: WEBADE_OAUTH2_SITEMINDER_URL
-              valueFrom:
-                configMapKeyRef:
-                  name: cirras-underwriting-ui-config-#{ENV}#
-                  key: WEBADE_OAUTH2_SITEMINDER_URL
             - name: ACTIVE_PORT
               valueFrom:
                 configMapKeyRef:
