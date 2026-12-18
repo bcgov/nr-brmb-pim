@@ -46,7 +46,7 @@ export class BerriesDopFieldListComponent {
   refreshForm(){
     
     this.fieldsFormGroup = this.fb.group({
-      totalProductionOverride: [ (this.contractCommodityTotals && this.contractCommodityTotals.totalProductionOverride) ? this.contractCommodityTotals.totalProductionOverride : "" ], 
+      totalProductionOverride: [ this.contractCommodityTotals?.totalProductionOverride ?? "" ], 
       fields: this.fb.array([])
     });
     this.fieldsFormArray.push(this.fieldsFormGroup);
