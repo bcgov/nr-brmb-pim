@@ -74,6 +74,9 @@ jobs:
   
 
   ddl_deploy:
+    permissions:
+      contents: read
+      packages: write
     needs: ddl_dockerbuild 
     uses: ./.github/workflows/openshift-deploy.yml
     secrets: inherit

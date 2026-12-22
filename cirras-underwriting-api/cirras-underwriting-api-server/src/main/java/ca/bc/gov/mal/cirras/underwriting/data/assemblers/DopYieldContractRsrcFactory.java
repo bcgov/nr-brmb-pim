@@ -399,6 +399,7 @@ public class DopYieldContractRsrcFactory extends BaseResourceFactory {
 			dto.setTotalSoldShippedYield(null);
 			dto.setTotalSalesYield(null);
 			dto.setTotalAbandonmentYield(null);
+			dto.setTotalProductionAcres(null);
 
 			dopCommodities.add(dto);
 		}
@@ -527,7 +528,8 @@ public class DopYieldContractRsrcFactory extends BaseResourceFactory {
 		model.setTotalSoldShippedYield(dto.getTotalSoldShippedYield());
 		model.setTotalSalesYield(dto.getTotalSalesYield());
 		model.setTotalAbandonmentYield(dto.getTotalAbandonmentYield());
-		
+		model.setTotalProductionAcres(dto.getTotalProductionAcres());
+
 		if(claimCalculationBerriesSyncDtos != null) {
 			setClaimCalculationForBerriesCommodity(model, claimCalculationBerriesSyncDtos);
 		};
@@ -805,6 +807,7 @@ public class DopYieldContractRsrcFactory extends BaseResourceFactory {
 		model.setTotalProductionOverride(null);
 		model.setTotalPlantedAcres(null); //Is set in createDopYieldFieldCommodityBerriesListFromPlantings
 		model.setTotalMatureEquivalentAcres(null); //Is set in createDopYieldFieldCommodityBerriesListFromPlantings
+		model.setTotalProductionAcres(null);
 		
 		return model;
 	}
@@ -822,6 +825,7 @@ public class DopYieldContractRsrcFactory extends BaseResourceFactory {
 		model.setTotalProductionOverride(dto.getTotalProductionOverride());
 		model.setTotalPlantedAcres(dto.getTotalPlantedAcres());
 		model.setTotalMatureEquivalentAcres(dto.getTotalMatureEquivalentAcres());
+		model.setTotalProductionAcres(dto.getTotalProductionAcres());
 
 		// Load DopYieldFieldVarietyBerries
 		if (!dto.getDeclaredYieldFieldVarietyBerriesList().isEmpty() ) {
@@ -851,7 +855,7 @@ public class DopYieldContractRsrcFactory extends BaseResourceFactory {
 			model.setMatureEquivalentAcres(ib.getMatureEquivalentAcres());
 		}
 
-		
+		model.setTotalProductionAcres(null);
 		model.setAbandonmentYield(null);
 		model.setDeclaredYieldFieldCommodityBerriesGuid(null);
 		model.setDeclaredYieldFieldVarietyBerriesGuid(null);
@@ -897,6 +901,7 @@ public class DopYieldContractRsrcFactory extends BaseResourceFactory {
 		model.setCropVarietyName(dto.getCropVarietyName());
 		model.setPlantedAcres(dto.getPlantedAcres());
 		model.setMatureEquivalentAcres(dto.getMatureEquivalentAcres());
+		model.setTotalProductionAcres(dto.getTotalProductionAcres());
 		model.setAbandonmentYield(dto.getAbandonmentYield());
 		model.setDeclaredYieldFieldCommodityBerriesGuid(dto.getDeclaredYieldFieldCommodityBerriesGuid());
 		model.setDeclaredYieldFieldVarietyBerriesGuid(dto.getDeclaredYieldFieldVarietyBerriesGuid());
@@ -985,6 +990,7 @@ public class DopYieldContractRsrcFactory extends BaseResourceFactory {
 		dto.setTotalProductionOverride(model.getTotalProductionOverride());
 		dto.setTotalPlantedAcres(model.getTotalPlantedAcres());
 		dto.setTotalMatureEquivalentAcres(model.getTotalMatureEquivalentAcres());
+		dto.setTotalProductionAcres(model.getTotalProductionAcres());
 
 	}
 
@@ -997,6 +1003,7 @@ public class DopYieldContractRsrcFactory extends BaseResourceFactory {
 		dto.setDeclaredYieldFieldVarietyBerriesGuid(model.getDeclaredYieldFieldVarietyBerriesGuid());
 		dto.setPlantedAcres(model.getPlantedAcres());
 		dto.setMatureEquivalentAcres(model.getMatureEquivalentAcres());
+		dto.setTotalProductionAcres(model.getTotalProductionAcres());
 		dto.setSalesYield(model.getSalesYield());
 		dto.setSoldShippedYield(model.getSoldShippedYield());
 		dto.setTotalProduction(model.getTotalProduction());
@@ -1041,6 +1048,7 @@ public class DopYieldContractRsrcFactory extends BaseResourceFactory {
 		dto.setTotalSoldShippedYield(model.getTotalSoldShippedYield());
 		dto.setTotalSalesYield(model.getTotalSalesYield());
 		dto.setTotalAbandonmentYield(model.getTotalAbandonmentYield());
+		dto.setTotalProductionAcres(model.getTotalProductionAcres());
 	}
 	
 	static void setSelfLink(String declaredYieldContractGuid, DopYieldContractRsrc resource, URI baseUri) {

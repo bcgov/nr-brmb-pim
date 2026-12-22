@@ -24,6 +24,7 @@ public class DeclaredYieldFieldCommodityBerriesDto extends BaseDto<DeclaredYield
 	private Double totalProductionOverride;
 	private Double totalPlantedAcres;
 	private Double totalMatureEquivalentAcres;
+	private Double totalProductionAcres;
 
 	private List<DeclaredYieldFieldVarietyBerriesDto> declaredYieldFieldVarietyBerriesList = new ArrayList<DeclaredYieldFieldVarietyBerriesDto>();
 	
@@ -48,6 +49,7 @@ public class DeclaredYieldFieldCommodityBerriesDto extends BaseDto<DeclaredYield
 		this.totalProductionOverride = dto.totalProductionOverride;
 		this.totalPlantedAcres = dto.totalPlantedAcres;
 		this.totalMatureEquivalentAcres = dto.totalMatureEquivalentAcres;
+		this.totalProductionAcres = dto.totalProductionAcres;
 
 		if ( dto.declaredYieldFieldVarietyBerriesList != null ) {			
 			this.declaredYieldFieldVarietyBerriesList = new ArrayList<>();
@@ -88,6 +90,7 @@ public class DeclaredYieldFieldCommodityBerriesDto extends BaseDto<DeclaredYield
 			result = result&&dtoUtils.equals("totalProductionOverride", totalProductionOverride, other.totalProductionOverride, decimalPrecision);
 			result = result&&dtoUtils.equals("totalPlantedAcres", totalPlantedAcres, other.totalPlantedAcres, decimalPrecision);
 			result = result&&dtoUtils.equals("totalMatureEquivalentAcres", totalMatureEquivalentAcres, other.totalMatureEquivalentAcres, decimalPrecision);
+			result = result&&dtoUtils.equals("totalProductionAcres", totalProductionAcres, other.totalProductionAcres, decimalPrecision);
 		}
 		
 		return result;
@@ -167,6 +170,14 @@ public class DeclaredYieldFieldCommodityBerriesDto extends BaseDto<DeclaredYield
 
 	public void setTotalMatureEquivalentAcres(Double totalMatureEquivalentAcres) {
 		this.totalMatureEquivalentAcres = totalMatureEquivalentAcres;
+	}
+	
+	public Double getTotalProductionAcres() {
+		return totalProductionAcres;
+	}
+
+	public void setTotalProductionAcres(Double totalProductionAcres) {
+		this.totalProductionAcres = totalProductionAcres;
 	}
 	
 	public List<DeclaredYieldFieldVarietyBerriesDto> getDeclaredYieldFieldVarietyBerriesList() {

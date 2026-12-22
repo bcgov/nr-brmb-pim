@@ -158,8 +158,7 @@ public class DeclaredYieldFieldCommodityBerriesDaoTest {
 		newDto.setTotalProductionOverride(33.44);
 		newDto.setTotalPlantedAcres(15.0);
 		newDto.setTotalMatureEquivalentAcres(9.9);
-
-
+		newDto.setTotalProductionAcres(30.1);
 		
 		declaredYieldFieldCommodityBerriesDao.insert(newDto, userId);
 		Assert.assertNotNull(newDto.getDeclaredYieldFieldCommodityBerriesGuid());
@@ -185,6 +184,7 @@ public class DeclaredYieldFieldCommodityBerriesDaoTest {
 		Assert.assertEquals("TotalProductionOverride", newDto.getTotalProductionOverride(), fetchedDto.getTotalProductionOverride());
 		Assert.assertEquals("TotalPlantedAcres", newDto.getTotalPlantedAcres(), fetchedDto.getTotalPlantedAcres());
 		Assert.assertEquals("TotalMatureEquivalentAcres", newDto.getTotalMatureEquivalentAcres(), fetchedDto.getTotalMatureEquivalentAcres());
+		Assert.assertEquals("TotalProductionAcres", newDto.getTotalProductionAcres(), fetchedDto.getTotalProductionAcres());
 
 		
 		//FETCH
@@ -199,13 +199,14 @@ public class DeclaredYieldFieldCommodityBerriesDaoTest {
 		Assert.assertEquals("TotalProductionOverride", newDto.getTotalProductionOverride(), fetchedDto.getTotalProductionOverride());
 		Assert.assertEquals("TotalPlantedAcres", newDto.getTotalPlantedAcres(), fetchedDto.getTotalPlantedAcres());
 		Assert.assertEquals("TotalMatureEquivalentAcres", newDto.getTotalMatureEquivalentAcres(), fetchedDto.getTotalMatureEquivalentAcres());
+		Assert.assertEquals("TotalProductionAcres", newDto.getTotalProductionAcres(), fetchedDto.getTotalProductionAcres());
 
 		//UPDATE
 		fetchedDto.setTotalProduction(22.11);
 		fetchedDto.setTotalProductionOverride(44.33);
 		fetchedDto.setTotalPlantedAcres(25.0);
 		fetchedDto.setTotalMatureEquivalentAcres(19.9);
-
+		fetchedDto.setTotalProductionAcres(30.2);
 		
 		
 		declaredYieldFieldCommodityBerriesDao.update(fetchedDto, userId);
@@ -222,7 +223,8 @@ public class DeclaredYieldFieldCommodityBerriesDaoTest {
 		Assert.assertEquals("TotalProductionOverride", fetchedDto.getTotalProductionOverride(), updatedDto.getTotalProductionOverride());
 		Assert.assertEquals("TotalPlantedAcres", fetchedDto.getTotalPlantedAcres(), updatedDto.getTotalPlantedAcres());
 		Assert.assertEquals("TotalMatureEquivalentAcres", fetchedDto.getTotalMatureEquivalentAcres(), updatedDto.getTotalMatureEquivalentAcres());
-	
+		Assert.assertEquals("TotalProductionAcres", fetchedDto.getTotalProductionAcres(), updatedDto.getTotalProductionAcres());
+
 		//DELETE
 		declaredYieldFieldCommodityBerriesDao.delete(declaredYieldFieldCommodityBerriesGuid);
 		
@@ -245,6 +247,8 @@ public class DeclaredYieldFieldCommodityBerriesDaoTest {
 		newDto2.setTotalProductionOverride(33.44);
 		newDto2.setTotalPlantedAcres(25.0);
 		newDto2.setTotalMatureEquivalentAcres(19.9);
+		newDto2.setTotalProductionAcres(30.3);
+
 		
 		declaredYieldFieldCommodityBerriesDao.insert(newDto2, userId);
 		Assert.assertNotNull(newDto2.getDeclaredYieldFieldCommodityBerriesGuid());
@@ -291,6 +295,7 @@ public class DeclaredYieldFieldCommodityBerriesDaoTest {
 		newDto.setTotalProductionOverride(33.44);
 		newDto.setTotalPlantedAcres(25.0);
 		newDto.setTotalMatureEquivalentAcres(19.9);
+		newDto.setTotalProductionAcres(null);
 
 		declaredYieldFieldCommodityBerriesDao.insert(newDto, userId);
 
@@ -305,6 +310,7 @@ public class DeclaredYieldFieldCommodityBerriesDaoTest {
 		newDto.setTotalProductionOverride(77.88);
 		newDto.setTotalPlantedAcres(50.0);
 		newDto.setTotalMatureEquivalentAcres(42.9);
+		newDto.setTotalProductionAcres(null);
 		
 		declaredYieldFieldCommodityBerriesDao.insert(newDto, userId);
 		
@@ -354,6 +360,7 @@ public class DeclaredYieldFieldCommodityBerriesDaoTest {
 		newDto.setTotalProductionOverride(33.44);
 		newDto.setTotalPlantedAcres(25.0);
 		newDto.setTotalMatureEquivalentAcres(19.9);
+		newDto.setTotalProductionAcres(null);
 		
 		declaredYieldFieldCommodityBerriesDao.insert(newDto, userId);
 
@@ -368,6 +375,7 @@ public class DeclaredYieldFieldCommodityBerriesDaoTest {
 		newDto.setTotalProductionOverride(33.44);
 		newDto.setTotalPlantedAcres(25.0);
 		newDto.setTotalMatureEquivalentAcres(19.9);
+		newDto.setTotalProductionAcres(null);
 		
 		declaredYieldFieldCommodityBerriesDao.insert(newDto, userId);
 		

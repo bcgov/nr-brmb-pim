@@ -15,6 +15,7 @@
 		<result property="totalSoldShippedYield" column="total_sold_shipped_yield" javaType="java.lang.Double" jdbcType="NUMERIC" />
 		<result property="totalSalesYield" column="total_sales_yield" javaType="java.lang.Double" jdbcType="NUMERIC" />
 		<result property="totalAbandonmentYield" column="total_abandonment_yield" javaType="java.lang.Double" jdbcType="NUMERIC" />
+		<result property="totalProductionAcres" column="total_production_acres" javaType="java.lang.Double" jdbcType="NUMERIC" />
 
 		<result property="createUser" column="create_user" javaType="java.lang.String" jdbcType="VARCHAR" />
 		<result property="createDate" column="create_date" javaType="java.util.Date" jdbcType="TIMESTAMP" />
@@ -39,6 +40,7 @@
 			t.total_sold_shipped_yield, 
 			t.total_sales_yield, 
 			t.total_abandonment_yield, 
+			t.total_production_acres,
  			t.create_user, 
 			t.create_date, 
 			t.update_user, 
@@ -73,6 +75,7 @@
 			total_sold_shipped_yield,
 			total_sales_yield,
 			total_abandonment_yield,
+			total_production_acres,
 			create_user,
 			create_date,
 			update_user,
@@ -88,6 +91,7 @@
 			#{dto.totalSoldShippedYield, javaType=java.lang.Double , jdbcType=NUMERIC, mode=IN},
 			#{dto.totalSalesYield, javaType=java.lang.Double , jdbcType=NUMERIC, mode=IN},
 			#{dto.totalAbandonmentYield, javaType=java.lang.Double , jdbcType=NUMERIC, mode=IN},
+			#{dto.totalProductionAcres, javaType=java.lang.Double , jdbcType=NUMERIC, mode=IN},
 			#{userId, javaType=java.lang.String, jdbcType=VARCHAR, mode=IN},
 			now(),
 			#{userId, javaType=java.lang.String, jdbcType=VARCHAR, mode=IN},
@@ -104,6 +108,7 @@
 			total_sold_shipped_yield = #{dto.totalSoldShippedYield, javaType=java.lang.Double , jdbcType=NUMERIC, mode=IN}, 
 			total_sales_yield = #{dto.totalSalesYield, javaType=java.lang.Double , jdbcType=NUMERIC, mode=IN}, 
 			total_abandonment_yield = #{dto.totalAbandonmentYield, javaType=java.lang.Double , jdbcType=NUMERIC, mode=IN}, 
+			total_production_acres = #{dto.totalProductionAcres, javaType=java.lang.Double , jdbcType=NUMERIC, mode=IN}, 
  			update_user = #{userId, javaType=java.lang.String, jdbcType=VARCHAR, mode=IN}, 
 			update_date = now()
 		where declared_yield_contract_commodity_berries_guid = #{dto.declaredYieldContractCommodityBerriesGuid, javaType=java.lang.String , jdbcType=VARCHAR, mode=IN}
