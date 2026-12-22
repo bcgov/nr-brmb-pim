@@ -1,0 +1,44 @@
+@if (message?.length > 0) {
+  <div class="row-group-left">
+    @if (message?.length > 0) {
+      <p class="location-warning">
+        <mat-icon [ngStyle]="{'color':'orange', 'margin-right':'8px'}">warning</mat-icon>
+        {{ message }}
+      </p>
+    }
+    @if (legalLandList?.length > 0) {
+      <div class="legal-land-container" [ngStyle]="setStyles()">
+        @if (displayPID()) {
+          <div class="border-left header border-top border-bottom border-right padding">Primary Identifier</div>
+        }
+        @if (displayOtherDescription()) {
+          <div class="border-left header border-top border-bottom border-right padding">Other Description</div>
+        }
+        <div class="header border-top border-bottom border-right padding">Legal Description</div>
+        @if (displayShortLegalDescription) {
+          <div class="header border-top border-bottom border-right padding">Short Legal Description</div>
+        }
+        @for (element of legalLandList; track element) {
+          @if (displayPID()) {
+            <div class="border-left border-bottom border-right padding">
+              {{ element.primaryPropertyIdentifier }}
+            </div>
+          }
+          @if (displayOtherDescription()) {
+            <div class="border-left border-bottom border-right padding">
+              {{ element.otherDescription }}
+            </div>
+          }
+          <div class="border-bottom border-right padding">
+            {{ element.legalDescription }}
+          </div>
+          @if (displayShortLegalDescription) {
+            <div class="border-bottom border-right padding">
+              {{ element.legalShortDescription }}
+            </div>
+          }
+        }
+      </div>
+    }
+  </div>
+}

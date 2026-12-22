@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 import ca.bc.gov.mal.cirras.underwriting.controllers.AnnualFieldDetailEndpoint;
 import ca.bc.gov.mal.cirras.underwriting.controllers.AnnualFieldListEndpoint;
 import ca.bc.gov.mal.cirras.underwriting.controllers.AnnualFieldRolloverInvEndpoint;
+import ca.bc.gov.mal.cirras.underwriting.controllers.CheckTokenController;
 import ca.bc.gov.mal.cirras.underwriting.controllers.CommodityTypeCodeListEndpoint;
 import ca.bc.gov.mal.cirras.underwriting.controllers.ContactEmailEndpoint;
 import ca.bc.gov.mal.cirras.underwriting.controllers.ContactEndpoint;
@@ -64,9 +65,9 @@ import ca.bc.gov.mal.cirras.underwriting.controllers.VerifiedYieldContractListEn
 import ca.bc.gov.mal.cirras.underwriting.controllers.VerifiedYieldContractSimpleEndpoint;
 import ca.bc.gov.mal.cirras.underwriting.controllers.YieldMeasUnitConversionListEndpoint;
 import ca.bc.gov.mal.cirras.underwriting.controllers.YieldMeasUnitTypeCodeListEndpoint;
-import ca.bc.gov.nrs.wfone.common.api.rest.code.endpoints.impl.CodeTableEndpointsImpl;
-import ca.bc.gov.nrs.wfone.common.api.rest.code.endpoints.impl.CodeTableListEndpointsImpl;
-import ca.bc.gov.nrs.wfone.common.rest.endpoints.jersey.JerseyResourceConfig;
+import ca.bc.gov.mal.pit.common.api.rest.code.endpoints.impl.CodeTableEndpointsImpl;
+import ca.bc.gov.mal.pit.common.api.rest.code.endpoints.impl.CodeTableListEndpointsImpl;
+import ca.bc.gov.mal.pit.common.rest.endpoints.jersey.JerseyResourceConfig;
 import io.swagger.v3.jaxrs2.integration.JaxrsOpenApiContextBuilder;
 import io.swagger.v3.jaxrs2.integration.resources.AcceptHeaderOpenApiResource;
 import io.swagger.v3.jaxrs2.integration.resources.OpenApiResource;
@@ -146,6 +147,8 @@ public class JerseyApplication extends JerseyResourceConfig {
 		register(SyncClaimCalculationSimpleEndpoint.class);
 		
 
+		register(CheckTokenController.class);
+		
 		register(OpenApiResource.class);
 		register(AcceptHeaderOpenApiResource.class);
 
@@ -154,8 +157,8 @@ public class JerseyApplication extends JerseyResourceConfig {
 			.resourcePackages(
 				Stream.of(
 					"ca.bc.gov.mal.cirras.underwriting.controllers",
-					"ca.bc.gov.nrs.wfone.common.api.rest.code.endpoints",
-					"ca.bc.gov.nrs.wfone.common.rest.endpoints"
+					"ca.bc.gov.mal.pit.common.api.rest.code.endpoints",
+					"ca.bc.gov.mal.pit.common.rest.endpoints"
 				).collect(Collectors.toSet()));
 
 

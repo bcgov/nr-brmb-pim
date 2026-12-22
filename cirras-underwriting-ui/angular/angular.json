@@ -1,0 +1,150 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "cirras-underwriting": {
+      "root": "",
+      "sourceRoot": "src",
+      "projectType": "application",
+      "prefix": "cirras",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "allowedCommonJsDependencies": [
+              "lodash",
+              "deep-equal",
+              "moment",
+              "angular2-uuid"          
+            ],
+            "outputPath": {
+              "base": "dist/cirras-underwriting"
+            },
+            "index": "src/index.html",
+            "polyfills": [
+              "src/polyfills.ts",
+              "zone.js"
+            ],
+            "tsConfig": "src/tsconfig.app.json",
+            "assets": [
+              "src/favicon.ico",
+              "src/assets",
+              "src/dev-config",
+              "src/manifest.json",
+              "src/refresh-token.html",
+              {
+                "glob": "bc-sans/**/*",
+                "input": "node_modules/@bcgov/pit-common-application-lib",
+                "output": "assets"
+              }
+            ],
+            "styles": [
+              "src/styles/main.scss",
+              "node_modules/multiple-select/dist/multiple-select.css"
+            ],
+            "scripts": [
+              "node_modules/jquery/dist/jquery.slim.js",
+              "node_modules/multiple-select/dist/multiple-select.js"
+            ],
+            "aot": false,
+            "extractLicenses": false,
+            "sourceMap": true,
+            "optimization": false,
+            "namedChunks": true,
+            "browser": "src/main.ts",
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "."
+              ]
+            }
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                }
+              ],
+              "assets": [
+                "src/favicon.ico",
+                "src/assets",
+                "src/dev-config",
+                "src/manifest.json",
+                "src/refresh-token.html",
+                {
+                  "glob": "bc-sans/**/*",
+                  "input": "node_modules/@bcgov/pit-common-application-lib",
+                  "output": "assets"
+                }
+              ],
+              "optimization": {
+                "fonts": false
+              },
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": false,
+              "aot": true,
+              "extractLicenses": true,
+              "serviceWorker": "ngsw-config.json"
+            }
+          },
+          "defaultConfiguration": ""
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 11200,
+            "buildTarget": "cirras-underwriting:build"
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "cirras-underwriting:build:production"
+            }
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n",
+          "options": {
+            "buildTarget": "cirras-underwriting:build"
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": "87ea82cd-eccc-4869-9347-28fca75f8d97"
+  },
+  "schematics": {
+    "@schematics/angular:component": {
+      "type": "component"
+    },
+    "@schematics/angular:directive": {
+      "type": "directive"
+    },
+    "@schematics/angular:service": {
+      "type": "service"
+    },
+    "@schematics/angular:guard": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:interceptor": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:module": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:pipe": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:resolver": {
+      "typeSeparator": "."
+    }
+  }
+}

@@ -1,11 +1,11 @@
 {
   "name": "@cirras/cirras-underwriting-api",
-  "version": "4.1.2-SNAPSHOT",
+  "version": "4.2.0-SNAPSHOT",
   "dependencies": {
     "tslib": "^2.0.0"
   },
   "peerDependencies": {
-    "@angular/common": "^19.0.0",
-    "@angular/core": "^19.0.0"
+    "@angular/common": "^20.0.0 || ^21.0.0",
+    "@angular/core": "^20.0.0 || ^21.0.0"
   }
 }

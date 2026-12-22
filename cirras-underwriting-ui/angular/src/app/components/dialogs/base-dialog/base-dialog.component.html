@@ -1,0 +1,28 @@
+@if (!mobile) {
+  <h1 mat-dialog-title tabindex="0"
+    [class]="type == DIALOG_TYPE_OBJ.INFO? 'info': 'error'"
+    cdkDrag cdkDragRootElement=".cdk-overlay-pane" [cdkDragDisabled]="disableDrag"
+    cdkDragHandle cdkDragBoundary=".cdk-overlay-container">
+    {{titleLabel}}
+    @if (isLoading) {
+      <div class="spinner-header">
+        <mat-spinner [diameter]="25"></mat-spinner>
+      </div>
+    }
+  </h1>
+}
+@if (mobile) {
+  <h1 mat-dialog-title
+    [class]="type == DIALOG_TYPE_OBJ.INFO? 'info': 'error'">
+    {{titleLabel}}
+    @if (isLoading) {
+      <div class="spinner-header">
+        <mat-spinner [diameter]="25"></mat-spinner>
+      </div>
+    }
+  </h1>
+}
+<div [ngClass]="mobile?'mobile':'desktop'" cdkTrapFocus>
+  <cirras-underwriting-base-error-panel [errorState]="errorState" ></cirras-underwriting-base-error-panel>
+  <ng-content></ng-content>
+</div>

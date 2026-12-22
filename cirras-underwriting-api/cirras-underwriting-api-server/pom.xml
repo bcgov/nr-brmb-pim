@@ -8,7 +8,7 @@
 	<parent>
 		<groupId>ca.bc.gov.mal.cirras.underwriting</groupId>
 		<artifactId>cirras-underwriting-api-parent</artifactId>
-		<version>4.1.2</version>
+		<version>4.2.0-SNAPSHOT</version>
 	</parent>
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -35,21 +35,16 @@
 		</dependency>
 		
 		<dependency>
-			<groupId>ca.bc.gov.webade</groupId>
-			<artifactId>webade-spring-bootstrap-support</artifactId>
-		</dependency>
-		
-		<dependency>
-			<groupId>ca.bc.gov.nrs.wfone.common</groupId>
-			<artifactId>wfone-common-rest-endpoints</artifactId>
+			<groupId>ca.bc.gov.mal.pit.common</groupId>
+			<artifactId>pit-common-rest-endpoints</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>ca.bc.gov.nrs.wfone.common</groupId>
-			<artifactId>wfone-common-code-endpoints</artifactId>
+			<groupId>ca.bc.gov.mal.pit.common</groupId>
+			<artifactId>pit-common-code-endpoints</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>ca.bc.gov.nrs.wfone.common</groupId>
-			<artifactId>wfone-common-checkhealth</artifactId>
+			<groupId>ca.bc.gov.mal.pit.common</groupId>
+			<artifactId>pit-common-checkhealth</artifactId>
 		</dependency>
 		
 		<dependency>
@@ -186,8 +181,8 @@
 		</dependency>
 
 		<dependency>
-			<groupId>ca.bc.gov.nrs.wfone.common</groupId>
-			<artifactId>wfone-common-webade-oauth2-test</artifactId>
+			<groupId>ca.bc.gov.mal.pit.common</groupId>
+			<artifactId>pit-common-webade-oauth2-test</artifactId>
 			<scope>test</scope>
 		</dependency>
 
@@ -205,25 +200,6 @@
 		<dependency>
 			<groupId>net.sf.jasperreports</groupId>
 			<artifactId>jasperreports</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>com.lowagie</groupId>
-			<artifactId>itext</artifactId>
-			<!-- Exclude BouncyCastle Artifacts. They appear to be optional, and conflict with jnats dependencies. -->
-			<exclusions>
-				<exclusion>
-					<groupId>bouncycastle</groupId>
-					<artifactId>bcmail-jdk14</artifactId>
-				</exclusion>
-				<exclusion>
-					<groupId>bouncycastle</groupId>
-					<artifactId>bcprov-jdk14</artifactId>
-				</exclusion>
-				<exclusion>
-					<groupId>bouncycastle</groupId>
-					<artifactId>bctsp-jdk14</artifactId>
-				</exclusion>
-			</exclusions>
 		</dependency>
     </dependencies>
 	<build>
@@ -307,27 +283,7 @@
 					<dependency>
 						<groupId>net.sf.jasperreports</groupId>
 						<artifactId>jasperreports</artifactId>
-						<version>6.20.0</version>
-					</dependency>
-					<dependency>
-						<groupId>com.lowagie</groupId>
-						<artifactId>itext</artifactId>
-						<version>2.1.7</version>
-						<!-- Exclude BouncyCastle Artifacts. They appear to be optional, and conflict with jnats dependencies. -->
-						<exclusions>
-							<exclusion>
-								<groupId>bouncycastle</groupId>
-								<artifactId>bcmail-jdk14</artifactId>
-							</exclusion>
-							<exclusion>
-								<groupId>bouncycastle</groupId>
-								<artifactId>bcprov-jdk14</artifactId>
-							</exclusion>
-							<exclusion>
-								<groupId>bouncycastle</groupId>
-								<artifactId>bctsp-jdk14</artifactId>
-							</exclusion>
-						</exclusions>
+						<version>6.21.5</version>
 					</dependency>
 				</dependencies>
 			</plugin>
@@ -342,8 +298,8 @@
                     <configurationFilePath>${project.build.directory}/classes/openapi-configuration.json</configurationFilePath>
                     <resourcePackages>
                         <package>ca.bc.gov.mal.cirras.underwriting.controllers</package>
-                        <package>ca.bc.gov.nrs.wfone.common.api.rest.code.endpoints</package>
-                        <package>ca.bc.gov.nrs.wfone.common.rest.endpoints</package>
+                        <package>ca.bc.gov.mal.pit.common.api.rest.code.endpoints</package>
+                        <package>ca.bc.gov.mal.pit.common.rest.endpoints</package>
                     </resourcePackages>
                     <prettyPrint>true</prettyPrint>
                 </configuration>

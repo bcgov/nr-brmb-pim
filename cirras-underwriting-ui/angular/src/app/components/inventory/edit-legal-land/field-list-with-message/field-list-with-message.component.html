@@ -1,0 +1,36 @@
+@if (message?.length > 0) {
+  <div class="row-group-left">
+    @if (message?.length > 0 ) {
+      <p class="location-warning">
+        <mat-icon [ngStyle]="{'color':'orange', 'margin-right':'8px'}">warning</mat-icon>
+        {{ message }}
+      </p>
+    }
+    @if (fieldList.length > 0) {
+      <div class="legal-land-container"  [ngStyle]="setStyles()">
+        @if (isFieldAddressVisible()) {
+          <div class="border-left header border-top border-bottom padding">Field Address</div>
+        }
+        <div class=" header border-top border-bottom border-left padding">Field Name</div>
+        <div class="border-left header border-top border-bottom padding">Field ID</div>
+        <div class="border-left header border-top border-bottom border-right padding">Policy (Plan) </div>
+        @for (field of fieldList; track field) {
+          @if (isFieldAddressVisible()) {
+            <div class="border-left border-bottom padding">
+              {{ field.fieldLocation }}
+            </div>
+          }
+          <div class="border-left border-bottom padding">
+            {{ field.fieldLabel }}
+          </div>
+          <div class="border-left border-bottom padding">
+            {{ field.fieldId }}
+          </div>
+          <div class="border-left border-bottom border-right padding">
+            {{ getPolicyAndPlan(field) }}
+          </div>
+        }
+      </div>
+    }
+  </div>
+}

@@ -1,0 +1,9 @@
+@for (yieldFieldCut of yieldFieldCuts; track yieldFieldCut) {
+  <div style="display: contents;">
+    @if (!yieldFieldCut.deletedByUserInd) {
+      <forage-dop-yield-field-cut [yieldField]="yieldField"
+        [yieldFieldCut]="yieldFieldCut" [yieldFieldCutsFormArray]="yieldFieldCutsFormArray"
+      style="display: contents;"></forage-dop-yield-field-cut>
+    }
+  </div>
+}

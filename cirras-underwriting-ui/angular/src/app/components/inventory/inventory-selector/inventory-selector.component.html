@@ -1,0 +1,38 @@
+<base-wrapper [errorState]="errorState">
+
+@if (getInventoryType() == 'unseeded') {
+  <grain-unseeded-inventory
+    [inventoryContract]="inventoryContract"
+    [growerContract]="growerContract"
+    [cropCommodityList]="cropCommodityList"
+    [underSeededCropCommodityList]="underSeededCropCommodityList"
+  ></grain-unseeded-inventory>
+}
+
+@if (getInventoryType() == 'seeded') {
+  <grain-seeded-inventory
+    [inventoryContract]="inventoryContract"
+    [growerContract]="growerContract"
+    [cropCommodityList]="cropCommodityList"
+    [underSeededCropCommodityList]="underSeededCropCommodityList"
+  ></grain-seeded-inventory>
+}
+
+@if (getInventoryType() == 'forage') {
+  <forage-inventory
+    [inventoryContract]="inventoryContract"
+    [growerContract]="growerContract"
+    [cropCommodityList]="cropCommodityList"
+  ></forage-inventory>
+}
+
+@if (getInventoryType() == 'berries') {
+  <berries-inventory
+    [inventoryContract]="inventoryContract"
+    [growerContract]="growerContract"
+    [cropCommodityList]="cropCommodityList"
+    [isUnsaved]="isUnsaved"
+  ></berries-inventory>
+}
+
+</base-wrapper>

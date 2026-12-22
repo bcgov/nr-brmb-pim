@@ -1,0 +1,49 @@
+{
+  "index": "index.html",
+  "assetGroups": [{
+    "name": "app",
+    "installMode": "prefetch",
+    "updateMode": "prefetch",
+    "resources": {
+      "files": [
+        "/favicon.ico",
+        "/index.html",
+        "/*.css",
+        "/*.js"
+      ]
+    }
+  }, {
+    "name": "assets",
+    "installMode": "prefetch",
+    "updateMode": "prefetch",
+    "resources": {
+      "files": [
+        "/assets/**",
+        "!/assets/data/appConfig.json"
+      ]
+    }
+  }],
+  "dataGroups": [{
+    "name": "code-tables",
+    "urls": [
+      "/cirras-underwriting-api/codeTables"
+    ],
+    "cacheConfig": {
+      "strategy": "freshness",
+      "maxSize": 1,
+      "maxAge": "1d"
+    }
+  },
+    {
+      "name": "config",
+      "urls": [
+        "/assets/data/appConfig.json"
+      ],
+      "cacheConfig": {
+        "strategy": "freshness",
+        "maxSize": 1,
+        "maxAge": "1d"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<!-- warning and error messages -->
+<div
+  class="validation-container error-messages" style="padding-top: 16px;">
+
+  @for (msg of validationMessages.errorMessages; track msg) {
+    <div style="display:contents">
+      <div class="justify-left"><mat-icon [ngStyle]="{'color':'orangered', 'font-size':'x-large'}">warning</mat-icon></div>
+      <div><span>{{ msg.message }}</span></div>
+    </div>
+  }
+
+  @for (msg of validationMessages.warningMessages; track msg) {
+    <div style="display:contents">
+      <div class="justify-left"><mat-icon [ngStyle]="{'color':'orange', 'font-size':'x-large'}">warning</mat-icon></div>
+      <div><span>{{ msg.message }}</span></div>
+    </div>
+  }
+
+</div>

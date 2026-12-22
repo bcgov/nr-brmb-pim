@@ -24,8 +24,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.www.BasicAuthenticationEntryPoint;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
-import ca.bc.gov.nrs.wfone.common.webade.oauth2.authentication.WebadeOauth2AuthenticationProvider;
-import ca.bc.gov.nrs.wfone.common.webade.oauth2.token.client.TokenService;
+import ca.bc.gov.mal.pit.common.webade.oauth2.authentication.WebadeOauth2AuthenticationProvider;
+import ca.bc.gov.mal.pit.common.webade.oauth2.token.client.TokenService;
 
 @Configuration
 @EnableWebSecurity(debug = false)
@@ -97,7 +97,9 @@ public class SecuritySpringConfig {
 	        new AntPathRequestMatcher("/openapi.*", HttpMethod.OPTIONS.name()),
 	        new AntPathRequestMatcher("/openapi.*", HttpMethod.GET.name()),
 	        new AntPathRequestMatcher("/checkHealth", HttpMethod.OPTIONS.name()),
-	        new AntPathRequestMatcher("/checkHealth", HttpMethod.GET.name())
+	        new AntPathRequestMatcher("/checkHealth", HttpMethod.GET.name()),
+	        new AntPathRequestMatcher("/checkToken", HttpMethod.OPTIONS.name()),
+	        new AntPathRequestMatcher("/checkToken", HttpMethod.GET.name())
 	    );		
 	  }
 
@@ -110,6 +112,7 @@ public class SecuritySpringConfig {
 	      .authorizeHttpRequests(authorize -> authorize
 	              .requestMatchers(HttpMethod.OPTIONS, "/openapi.*", "/checkHealth").permitAll()
 	              .requestMatchers(HttpMethod.GET, "/openapi.*", "/checkHealth").permitAll()
+	              .requestMatchers(HttpMethod.GET, "/checkToken").permitAll()
 	              .requestMatchers("/**").hasAuthority("CIRRAS_UNDERWRITING.GET_TOP_LEVEL")
 	              .anyRequest().denyAll()
 	      ).exceptionHandling(exception -> exception.authenticationEntryPoint(authenticationEntryPoint()) );		

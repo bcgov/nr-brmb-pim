@@ -1,0 +1,55 @@
+@use 'src/styles/variables' as var;
+
+::ng-deep  pit-application.cirras-application {
+
+  >.body {
+    max-height: calc(100vh - var(--pit-header-height) - 2px);
+    overflow: hidden;
+    .menu .nav-items {
+
+      a.nav-item{
+
+        .label {
+          white-space: pre-line;
+          
+          font-weight: 400 !important;
+          // font-size: 15px;
+          
+          // margin-top: 14px !important;
+          // margin-bottom: 14px !important;
+        }
+        mat-icon{   
+         font-family: 'Material Icons Outlined' !important;  
+        }
+      }
+    }
+  }
+
+    .bc-logo {
+      .bc-service-logo {
+          background-image: url("../../../assets/images/logo/bcgov-logo.png") !important; 
+      }
+    } 
+
+  .app-logo-and-title{
+    .separator {
+        border-left: 0px !important;
+        margin: 0 0px !important;
+    }
+  }
+
+  .system-and-user-info {
+    // changes the text in the top right menu, next to the user icon
+    // from Training and Support, which is hardcoded in the pit-applicaton library
+    // to User Settings
+    span.training  {
+      visibility: hidden;
+    }
+
+    .training:after  {
+      visibility: visible;
+      content: 'User Settings';
+    }
+  }
+  
+}

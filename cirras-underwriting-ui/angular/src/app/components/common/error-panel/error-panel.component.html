@@ -1,0 +1,45 @@
+@if (errorState && errorState.length > 0) {
+  <mat-card appearance="outlined" class="error-panel">
+    <mat-card-header [ngClass]="{ 'warnings': errorType == 'WARNING' }">
+      <mat-card-title class="form-panel-title validation-error-panel mat-h3">
+        <span #errorContainer>{{ titleLabel ? titleLabel : 'Errors'}}</span>
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div>
+        <ul class="validation-messages">
+          @for (error of errorState; track error) {
+            <li [ngClass]="errorType == 'WARNING' ? 'warning-message errorState' : 'error-message error-state'"
+              >
+              <span>{{error.message}}</span>
+              @if (error.type == ERROR_TYPE.FAILED_PRECONDITION) {
+                <div>
+                  <mat-radio-group [(ngModel)]="selectedAction">
+                    <mat-radio-button value="refresh">Refresh and lose current updates</mat-radio-button><br/>
+                    <mat-radio-button value="overwrite">Overwrite with current updates</mat-radio-button>
+                  </mat-radio-group>
+                  <div mat-dialog-actions align="end">
+                    @if (error.type == ERROR_TYPE.FAILED_PRECONDITION) {
+                      <button mat-raised-button color="secondary">Cancel</button>
+                    }
+                    <button mat-raised-button color="primary" [disabled]="error.type == ERROR_TYPE.FAILED_PRECONDITION && !selectedAction">OK</button>
+                  </div>
+                </div>
+              }
+              @if (error.type == ERROR_TYPE.VALIDATION) {
+                <ul>
+                  @for (validationError of error.validationErrors; track validationError) {
+                    <li [ngClass]="errorType == 'WARNING' ? 'warning-message validation' : 'error-message validation'"
+                      >
+                      {{DISPLAY_ERROR_MESSAGE(validationError)}}
+                    </li>
+                  }
+                </ul>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    </mat-card-content>
+  </mat-card>
+}
