@@ -41,16 +41,16 @@
                 
             </div>
             <div class="dop-berries-commodity-total inventory-cell inventory-border" matTooltip="Total Commodity Sold/Shipped Yield" style="width:100px">
-                {{ (contractCommodityTotals && contractCommodityTotals.totalSoldShippedYield ? contractCommodityTotals.totalSoldShippedYield : "") | number:'1.0-3' }}
+                {{ contractCommodityTotals?.totalSoldShippedYield | number:'1.0-3' }}
             </div>
             <div class="dop-berries-commodity-total inventory-cell inventory-border" matTooltip="Total Commodity Sales Yield" style="width:100px">
-                {{ (contractCommodityTotals && contractCommodityTotals.totalSalesYield ? contractCommodityTotals.totalSalesYield : "") | number:'1.0-3' }}
+                {{ contractCommodityTotals?.totalSalesYield | number:'1.0-3' }}
             </div>
             <div class="dop-berries-commodity-total inventory-cell inventory-border" matTooltip="Total Commodity Abandonment Yield" style="width:100px">
-                {{ (contractCommodityTotals && contractCommodityTotals.totalAbandonmentYield ? contractCommodityTotals.totalAbandonmentYield : "") | number:'1.0-3' }}
+                {{ contractCommodityTotals?.totalAbandonmentYield | number:'1.0-3' }}
             </div>
             <div class="dop-berries-commodity-total inventory-border inventory-cell" matTooltip="Total Commodity Production" style="width: 100px;">
-                {{ (contractCommodityTotals && contractCommodityTotals.totalProduction ? contractCommodityTotals.totalProduction : "") | number:'1.0-3' }}
+                {{ contractCommodityTotals?.totalProduction | number:'1.0-3' }}
             </div> 
             <div class="inventory-fill number dop-berries-commodity-total inventory-border" style="width: 100px;">
                 <mat-form-field appearance="fill" style="width: 100px;">
@@ -64,6 +64,18 @@
             </div>
             <div class="dop-berries-commodity-total inventory-border"  style="width: 60px;"></div>
             <div class="dop-berries-commodity-total inventory-border"  style="width: 60px;"></div>
+        </div>
+
+        <!-- Production Acres -->
+        <div class="plcy-inv-field-box" [ngStyle]="setFieldHeaderStyle()">
+            <div class="dop-berries-production-acres border-left inventory-border" style="padding-right: 4px; justify-content: end; width: 615px;">
+                Production Acres:
+            </div>
+            <div class="dop-berries-production-acres inventory-cell inventory-border" matTooltip="Total Commodity Production Acres" style="width: 100px;">
+                {{ contractCommodityTotals?.totalProductionAcres | number:'1.0-1' }}
+            </div>
+            <div *ngIf="!isStrawberry()" class="dop-berries-production-acres inventory-border" style="width: 100px;"></div>
+            <div class="dop-berries-production-acres inventory-border" style="width: 980px;"></div>
         </div>
 
         <!-- Claim Calculation Yield -->

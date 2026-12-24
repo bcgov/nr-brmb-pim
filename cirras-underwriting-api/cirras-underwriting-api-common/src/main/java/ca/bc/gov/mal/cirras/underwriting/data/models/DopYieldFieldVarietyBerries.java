@@ -16,6 +16,7 @@ public class DopYieldFieldVarietyBerries implements Serializable {
 	private String cropVarietyName;
 	private Double plantedAcres;
 	private Double matureEquivalentAcres;
+	private Double totalProductionAcres;
 	private Double soldShippedYield;
 	private Double salesYield;
 	private Double abandonmentYield;
@@ -63,6 +64,14 @@ public class DopYieldFieldVarietyBerries implements Serializable {
 	
 	public void setMatureEquivalentAcres(Double matureEquivalentAcres) {
 		this.matureEquivalentAcres = matureEquivalentAcres;
+	}
+	
+	public Double getTotalProductionAcres() {
+		return totalProductionAcres;
+	}
+
+	public void setTotalProductionAcres(Double totalProductionAcres) {
+		this.totalProductionAcres = totalProductionAcres;
 	}
 	
 	public Double getSoldShippedYield() {
